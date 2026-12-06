@@ -7155,7 +7155,10 @@ const BRK=(function(){
   return {mount, unmount, touch, settle, own, breathe, move, moveOff, layout, focus, splash, on:()=>!!cv};
 })();
 /* the break slide, from whatever capacity slide a practice built (every practice ends a practice the same way) */
-const NEW_BREAK = ROOM_MODE && /[?&]brk=1/.test(location.search);
+/* Glyph paper everywhere (Justin 2026-12-06: "go ahead"): the builder on its own now presents on the glyph paper too,
+   with the moves, the breath, the Break paper and the host's cues, the same as the app's room. ?scenes=1 brings the old
+   scenes back for a session (kept, not deleted). In the room it still follows brk=1. */
+const NEW_BREAK = !IS_STUDENT && (ROOM_MODE ? /[?&]brk=1/.test(location.search) : !/[?&]scenes=1/.test(location.search));
 let _stGlyph = false;   /* a student page: the host last said the scene is the glyph paper */
 const BREAK_H = "Break.", BREAK_SETTLE_H = "We’ll start again in a moment.";
 function breakCard(c){ return {kind:"info", h:BREAK_H, body:"", breakMin:c.breakMin, brk:true}; }
@@ -7437,6 +7440,16 @@ window.addEventListener("message",e=>{
   else if(d.snbNav===1) pNext();
   else if(d.snbNav===-1) pPrev();
 });
+/* a student window on its own (not inside the app's room): the pointer on the slide plays on the glyph paper the way a
+   member's finger does in the room (lean, hold draws in, tap ripples) */
+if(IS_STUDENT && window.top===window){
+  const ownAt=(e,ph)=>{ if(!_stGlyph||!BRK.on()) return; const fr=document.querySelector("#stage .frame"); if(!fr) return;
+    const r=fr.getBoundingClientRect(); if(!r.width||!r.height) return; BRK.own((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,ph); };
+  let _down=false;
+  window.addEventListener("pointerdown",e=>{ _down=true; ownAt(e,"d"); });
+  window.addEventListener("pointermove",e=>{ if(_down) ownAt(e,"m"); });
+  window.addEventListener("pointerup",e=>{ if(_down){ _down=false; ownAt(e,"u"); } });
+}
 let PL_HIDE=false, PL_SIG="";
 function plRectLoop(){
   if(!PL_HIDE){ PL_SIG=""; return; }
