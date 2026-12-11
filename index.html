@@ -676,6 +676,8 @@ html.pl-hide .snbframe .plans{visibility:hidden}
 /* nothing in the column gives up its height to make room: a long body steps down (roomFit) instead of
    squeezing the heading into it */
 .snbframe .safe.room .s > *:not(.well){flex-shrink:0}
+/* the phone mockup is for a projector; in the room each member's real check-in opens on its own (Justin 2026-12-11) */
+.snbframe .safe.room .snbphone{display:none}
 /* measured fit (shell.html roomFit): the body steps down only as far as it must to clear the foot line */
 .snbframe .safe.fitm .s > *{animation:none!important}
 .snbframe .safe.room.rf1 .s > .body{zoom:.92}
@@ -743,9 +745,10 @@ html.pl-hide .snbframe .plans{visibility:hidden}
   .snbframe .discard .dq{font-size:max(14px,min(3.4cqh,4.6cqw))}
   /* the session map wraps onto lines of whole chips */
   .snbframe .flow,.snbframe .sflow,.snbframe .mmflow{gap:1.4cqw;padding:1cqh 1.6cqw;margin-top:2.4cqh}
-  .snbframe .flow .step,.snbframe .sstep,.snbframe .fstep{font-size:max(12px,3.4cqw);padding:.9cqh 2.6cqw;gap:1.8cqw}
-  .snbframe .flow .num,.snbframe .snum{width:max(16px,4.4cqw);height:max(16px,4.4cqw);font-size:max(9px,2.4cqw)}
-  .snbframe .flow .arr,.snbframe .sarr,.snbframe .farr{font-size:max(11px,2.8cqw)}
+  /* ...but never bigger than the wide layout's chips: a tall desktop window got 48px steps (Justin 2026-12-11, "it's huge") */
+  .snbframe .flow .step,.snbframe .sstep,.snbframe .fstep{font-size:clamp(12px,3.4cqw,22px);padding:clamp(5px,.9cqh,10px) clamp(9px,2.6cqw,18px);gap:clamp(6px,1.8cqw,12px)}
+  .snbframe .flow .num,.snbframe .snum{width:clamp(16px,4.4cqw,26px);height:clamp(16px,4.4cqw,26px);font-size:clamp(9px,2.4cqw,14px)}
+  .snbframe .flow .arr,.snbframe .sarr,.snbframe .farr{font-size:clamp(11px,2.8cqw,18px)}
   /* events: name and mark on one line, the date under the name */
   .snbframe .evlist li{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--colgap);row-gap:.4cqh;height:auto;align-items:baseline;padding:1.6cqh 0;font-size:max(14px,min(3.3cqh,4.5cqw))}
   .snbframe .evlist .evhead{height:auto;padding:0 0 1cqh}
@@ -7305,6 +7308,9 @@ function frameHTML(b, sceneOn, dark, inner){
    line on b. A narrow area (a phone, a tablet in portrait, the side cards on a 4:3 screen) switches the
    slide to its stacked layout (design.css, "live room"). null puts the slide back to the full frame. */
 let ROOM_SAFE=null;
+/* in the room everyone is already in the app and the check-in opens by itself, so "open the app and check in"
+   reads "check in" there (Justin 2026-12-11). The projector and the preview keep the full line. */
+function roomWords(h){ return String(h).replace(/\b([Oo])pen the (?:stuck not broken |Stuck Not Broken )?app and ([Cc])heck in/g,(m,o)=>(o==="O"?"C":"c")+"heck in"); }
 function applySafe(fr, s){
   const sf=fr&&fr.querySelector(".safe"); if(!sf) return;
   const W=fr.clientWidth, H=fr.clientHeight;
@@ -7545,7 +7551,7 @@ function pRender(){
     _lastEb=(c&&c.eyebrow)||null; _lastH=hh||null; _lastBody=(c&&c.body)||null;
   }
   _lastImg=(c&&c.img)||null;
-  if(sw && !sw.closed) sw.postMessage({snbPractice:ACTIVE.id, snbSlide:slideHTML,
+  if(sw && !sw.closed) sw.postMessage({snbPractice:ACTIVE.id, snbSlide:ROOM_MODE ? roomWords(slideHTML) : slideHTML,
     snbScene:sceneOn, snbSceneName:sceneNm, snbJoin:join, snbIdx:pIdx, snbBuild:pBuild, snbBeat:beatInfo(b,c)},"*");
   const pv=document.getElementById("pvBox");
   pv.innerHTML=frameHTML(b, sceneOn, !NEW_BREAK&&sceneOn&&AMB.isDark(), slideHTML);
