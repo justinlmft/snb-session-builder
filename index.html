@@ -176,14 +176,16 @@
 .mini .mopt.sel::before{content:"✓ ";font-weight:700}
 .hint{font-size:12px;color:var(--muted);margin:0 0 16px;line-height:1.55}
 
-/* ---------- DARK MODE, BUILDER CHROME ONLY (Justin, 2026-10-14: "a dark mode that follows the
+/* ---------- DARK MODE. 2026-12-15 (Justin picked "Slides go dark too"): html.sb-dk now comes from the Appearance switch
+   in the header (Light / Dark / Match my Mac, default Match) and the slides go dark with it (block after the tray rule).
+   Earlier note: (Justin, 2026-10-14: "a dark mode that follows the
    state of my system for the builder ... just for what i see, not the slides themselves").
    Follows the system setting live. Only the tool's own colors change: the slides draw from
    their own set (--sink, --smuted ... on .snbframe), which this block never touches, so every
    slide renders exactly as the room sees it. Screen only, so Print / Save PDF stays light.
    Selectors carry `html` so they outrank the shell rules that load after this file. */
-@media screen and (prefers-color-scheme: dark){
-  :root{
+@media screen{
+  html.sb-dk{
     color-scheme:dark;
     --bone:#16191f; --ink:#ece9e1; --line:#2d323c; --line2:#262a33; --card:#1e222a;
     --muted:#9b978d; --soft:#1d2129; --draft:#d9aa5c; --notes:#cbc7bd;
@@ -192,18 +194,18 @@
     --sh1:0 1px 2px rgba(0,0,0,.30);
     --sh2:0 8px 26px rgba(0,0,0,.45);
   }
-  html header{background:linear-gradient(180deg,#1a1d24,var(--bone))}
-  html header img{background:#FAF9F5;border-radius:7px;padding:3px 6px}
-  html .dials{background:linear-gradient(180deg,#1a1d24,var(--bone) 160px)}
-  html .cTop{background:linear-gradient(180deg,#1a1d24,var(--bone))}
-  html .cPrev{background:linear-gradient(180deg,var(--soft),#1a1e25)}
-  html .cBot{background:linear-gradient(0deg,#1a1d24,var(--bone))}
-  html .opt:hover,html .wk:hover,html .btn.ghost:hover,html .cBot button.ghost:hover,html .mini .mopt:hover{border-color:#4b515d}
-  html .slide .ovt{color:#86acd9}
-  html .slide .ovh,html .ep-danger{color:#e29393!important}
-  html .ep-danger{border-color:#e2939355!important}
-  html #editPanel{background:rgba(0,0,0,.55)}
-  html .ep-card{box-shadow:-12px 0 40px rgba(0,0,0,.5)}
+  html.sb-dk header{background:linear-gradient(180deg,#1a1d24,var(--bone))}
+  html.sb-dk header img{background:#FAF9F5;border-radius:7px;padding:3px 6px}
+  html.sb-dk .dials{background:linear-gradient(180deg,#1a1d24,var(--bone) 160px)}
+  html.sb-dk .cTop{background:linear-gradient(180deg,#1a1d24,var(--bone))}
+  html.sb-dk .cPrev{background:linear-gradient(180deg,var(--soft),#1a1e25)}
+  html.sb-dk .cBot{background:linear-gradient(0deg,#1a1d24,var(--bone))}
+  html.sb-dk .opt:hover,html.sb-dk .wk:hover,html.sb-dk .btn.ghost:hover,html.sb-dk .cBot button.ghost:hover,html.sb-dk .mini .mopt:hover{border-color:#4b515d}
+  html.sb-dk .slide .ovt{color:#86acd9}
+  html.sb-dk .slide .ovh,html.sb-dk .ep-danger{color:#e29393!important}
+  html.sb-dk .ep-danger{border-color:#e2939355!important}
+  html.sb-dk #editPanel{background:rgba(0,0,0,.55)}
+  html.sb-dk .ep-card{box-shadow:-12px 0 40px rgba(0,0,0,.5)}
 }
 
 /* live join overlay — AAMFT geometry (Justin, 2026-08-30: "everything should
@@ -475,6 +477,30 @@
    coloured — no colour rails, the 2026-08-04 standard. ---- */
 /* on the glyph paper the step tray is solid darker bone, never see-through (Justin 2026-11-21) */
 .frame.brk-on .snbframe,.frame.brk-on.snbframe,.frame.brk-on{--tray:#F0EEE7}
+/* dark slides (Justin 2026-12-15): the app's dark glyph paper (#1B1C1E) with light ink; screen only, so a PDF stays light */
+@media screen{
+  html.sb-dk .snbframe{--sink:#ECEAE3;--sbody:#c9c7c0;--smuted:#9d9a91;--shair:rgba(255,255,255,.14);
+    --tray:rgba(255,255,255,.04);--chip:#26282c;--chipnum:#1B1C1E;--veil:rgba(27,28,30,.82);--veil2:rgba(27,28,30,.36);
+    background:#1B1C1E linear-gradient(180deg,#1C1D1F 0%,#1C1D1F 44%,#1B1C1E 68%,#18191B 100%) no-repeat}
+  html.sb-dk .frame.brk-on .snbframe,html.sb-dk .frame.brk-on.snbframe,html.sb-dk .frame.brk-on{--tray:#232427}
+  html.sb-dk .snbframe .well{box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+  html.sb-dk .frame .snbjoin{box-shadow:none}
+  html.sb-dk .snbframe .evlist li .evmark.yes{color:#7ea6d6}
+  html.sb-dk .snbframe .plan{border-top-color:#f3f1ea}
+  html.sb-dk .snbframe .plan:not(.co){border-top-color:var(--shair)}
+  /* the phone on the check-in slide shows the app in dark too */
+  html.sb-dk .snbframe .snbphone .phscr{background:#1B1C1E;border-color:#3a3d44;box-shadow:0 2.4cqh 5cqh rgba(0,0,0,.4)}
+  html.sb-dk .snbframe .snbphone .phnotch{background:#3a3d44}
+  html.sb-dk .snbframe .snbphone .phr::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--axc) var(--pct,50%),rgba(255,255,255,.14) var(--pct,50%))}
+  html.sb-dk .snbframe .snbphone .phr::-moz-range-track{background:rgba(255,255,255,.14)}
+  html.sb-dk .snbframe .snbphone .phr::-webkit-slider-thumb{background:#1B1C1E}
+  html.sb-dk .snbframe .snbphone .phr::-moz-range-thumb{background:#1B1C1E}
+  html.sb-dk .snbmark-h{background:#ECEAE3}
+}
+.thm{margin-left:auto;display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.thm button{white-space:nowrap;font:inherit;font-size:12px;border:0;background:none;color:var(--muted);padding:5px 11px;border-radius:999px;cursor:pointer}
+.thm button[aria-pressed="true"]{background:var(--ink);color:var(--bone)}
+@media print{.thm{display:none}}
 .snbframe .flow,.snbframe .sflow,.snbframe .mmflow{
   display:inline-flex;align-items:center;flex-wrap:wrap;gap:.45cqw;margin-top:var(--gut);
   padding:.65cqh .65cqw;background:var(--tray);border:1px solid var(--shair);
@@ -835,6 +861,7 @@ html.pl-hide .snbframe .plans{visibility:hidden}
       <p class="blurb" id="hBlurb"></p>
     </div>
     <div class="pick" id="picker"></div>
+    <div class="thm" id="thm" role="group" aria-label="Appearance"><button type="button" data-thm="light">Light</button><button type="button" data-thm="dark">Dark</button><button type="button" data-thm="">Match my Mac</button></div>
   </div>
 </header>
 
@@ -3224,6 +3251,29 @@ var qrcode = function() {
    ================================================================== */
 const PRACTICES = {};
 const IS_STUDENT = /[?&]student=1/.test(location.search);
+/* Appearance (Justin 2026-12-15, picked "Slides go dark too"): Light / Dark / Match my Mac (default), kept on this computer.
+   It darkens the builder and the slides (the app's dark glyph paper). The student page inside a member's app follows the
+   member's own app (snbDark from the room); a student window on this computer follows the switch here. */
+const SB_THM_KEY = 'snb_sb_theme';
+let SB_MSG_DARK = null;
+function sbThm(){ try{ return localStorage.getItem(SB_THM_KEY) || ''; }catch(e){ return ''; } }
+function sbDark(){
+  if(IS_STUDENT && SB_MSG_DARK !== null) return SB_MSG_DARK;
+  const t = sbThm(); return t === 'dark' || (t !== 'light' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches));
+}
+function sbTheme(){
+  const d = sbDark(); document.documentElement.classList.toggle('sb-dk', d);
+  try{ BRK.dark(d); }catch(e){}
+  const t = sbThm(); document.querySelectorAll('#thm [data-thm]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.thm === t)));
+}
+sbTheme();
+addEventListener('DOMContentLoaded', () => {
+  sbTheme();
+  document.querySelectorAll('#thm [data-thm]').forEach(b => b.onclick = () => { try{ if(b.dataset.thm) localStorage.setItem(SB_THM_KEY, b.dataset.thm); else localStorage.removeItem(SB_THM_KEY); }catch(e){} sbTheme(); });
+});
+addEventListener('load', sbTheme);
+addEventListener('storage', e => { if(e.key === SB_THM_KEY) sbTheme(); });
+try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sbTheme); }catch(e){}
 /* live room mode (2026-10-28): the SNB app's live room opens the builder with ?room=1. Present then
    sends every slide to the room that opened it, instead of to a student window. */
 const ROOM_MODE = !IS_STUDENT && /[?&]room=1/.test(location.search) && !!window.opener;
@@ -6788,7 +6838,9 @@ const BRK=(function(){
   const K=['heart','bolt','x'];
   const COL={safety:'#F4D58D',fightflight:'#E89B9B',shutdown:'#A3C0DD',play:'#E8A871',stillness:'#9FC498',freeze:'#B89AC4'};
   const AX={safety:['heart'],fightflight:['bolt'],shutdown:['x'],play:['heart','bolt'],stillness:['heart','x'],freeze:['bolt','x']};
-  const PAPER='#FAF9F5', BONE='#CDC5B0', LIFE=1.8;
+  /* dark slides (Justin 2026-12-15, "slides go dark too"): the app's dark glyph paper, same glyphs, same moves */
+  let PAPER='#FAF9F5', BONE='#CDC5B0', SHD='rgba(0,0,0,.1)', HIL='rgba(255,255,255,.75)', PRGB='250,249,245', DK=false;
+  const LIFE=1.8;
   const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PATH={}, MID={};
   K.forEach(k=>{ PATH[k]=new Path2D(ICONS[k].d); const v=ICONS[k].vb.split(/\s+/).map(Number); MID[k]=[v[0]+v[2]/2, v[1]+v[3]/2]; });
@@ -6798,7 +6850,7 @@ const BRK=(function(){
   const TOP0=.34;
   /* the whole frame is paper (Justin 2026-11-21: it stopped halfway up the screen) */
   const topM=()=>1;
-  const sprC={};
+  let sprC={};
   function sprite(k,col,dpr,SP,S){ const key=k+col+dpr+SP; if(sprC[key]) return sprC[key];
     const c=document.createElement('canvas'); c.width=c.height=Math.ceil(SP*dpr); const x=c.getContext('2d');
     x.scale(dpr,dpr); x.translate(SP/2,SP/2); x.scale(S,S); x.translate(-MID[k][0],-MID[k][1]); x.fillStyle=col; x.fill(PATH[k]); return (sprC[key]=c); }
@@ -6845,7 +6897,7 @@ const BRK=(function(){
   function restG(){ const M=mid(), base=Math.min(.64*M.w,.40*H,.62*M.h), u=base*REST/300; return {x:M.x,y:M.y,u,ro:128*u,ri:80*u}; }
   function clearA(x,y,G,R){ R=R||G.ro; const d=Math.hypot(x-G.x,y-G.y); return d<R?clampB((d-R*.75)/(R*.25))*.5:1; }
   function restRings(x,G0,a,sc,ox,oy,tight){ if(a<=0) return; sc=sc||1; const G={x:G0.x+(ox||0),y:G0.y+(oy||0),u:G0.u*sc,ro:G0.ro*sc,ri:G0.ri*sc*(1-.1*(tight||0))};
-    const gap=(G.ro-G.ri)/2, R=G.ro+1.5*gap, gr=x.createRadialGradient(G.x,G.y,0,G.x,G.y,R), st=v=>Math.min(1,v/R), rgb='250,249,245';
+    const gap=(G.ro-G.ri)/2, R=G.ro+1.5*gap, gr=x.createRadialGradient(G.x,G.y,0,G.x,G.y,R), st=v=>Math.min(1,v/R), rgb=PRGB;
     gr.addColorStop(0,'rgba('+rgb+',1)'); gr.addColorStop(st(G.ri+.75*gap),'rgba('+rgb+',1)'); gr.addColorStop(st(G.ri+1.6*gap),'rgba('+rgb+',.6)');
     gr.addColorStop(st(G.ro+.25*gap),'rgba('+rgb+',.45)'); gr.addColorStop(1,'rgba('+rgb+',0)');
     x.globalAlpha=a; x.fillStyle=gr; x.beginPath(); x.arc(G.x,G.y,R,0,Math.PI*2); x.fill();
@@ -6873,8 +6925,8 @@ const BRK=(function(){
     for(const q of GL){ const a=topM(q.f); if(a<=0) continue; x.globalAlpha=a;
       /* blurred once per glyph kind, not once per glyph (a full-height paper is a lot of glyphs on a phone) */
       if(circ){ x.globalAlpha=a*clearA(q.x,q.y,G0); if(x.globalAlpha<=.02) continue; }
-      x.drawImage(soft(q.k,'rgba(0,0,0,.1)'),q.x-SP/2+o,q.y-SP/2+o,SP,SP);
-      x.drawImage(soft(q.k,'rgba(255,255,255,.75)'),q.x-SP/2-o,q.y-SP/2-o,SP,SP);
+      x.drawImage(soft(q.k,SHD),q.x-SP/2+o,q.y-SP/2+o,SP,SP);
+      x.drawImage(soft(q.k,HIL),q.x-SP/2-o,q.y-SP/2-o,SP,SP);
       x.drawImage(sprite(q.k,PAPER,dpr,SP,S),q.x-SP/2,q.y-SP/2,SP,SP); }
     x.globalAlpha=1; if(circ) restRings(x,restG(),1); paper=c; }
   /* Inside the app the paper sits in an iframe behind the room, and phones can slow or pause animation frames
@@ -7056,13 +7108,14 @@ const BRK=(function(){
      slide from the grid into true circles round the rings, swell near them with the in-breath, a lit ring of glyphs rides
      just outside, the push leaves them and keeps going until it is gone, and the rings sit on clear paper. Then the
      glyphs slide back and the words return. Reduce Motion: only the soft glow round the rings, no movement. ---- */
-  const REST=.62, LEADB=1.2, ENDB=LEADB+10, INK='rgba(26,31,42,', FACE=(()=>{ const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)), A=h('#8A8478'), Bp=h(PAPER); return '#'+A.map((v,i)=>Math.round(v*.35+Bp[i]*.65).toString(16).padStart(2,'0')).join(''); })();
+  const REST=.62, LEADB=1.2, ENDB=LEADB+10, INK0='rgba(26,31,42,', faceOf=()=>{ const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)), A=h('#8A8478'), Bp=h(PAPER); return '#'+A.map((v,i)=>Math.round(v*.35+Bp[i]*.65).toString(16).padStart(2,'0')).join(''); };
+  let INK=INK0, FACE=faceOf();
   const clampB=v=>Math.max(0,Math.min(1,v)), eio=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2, smB=v=>v*v*(3-2*v);
   let embC={};
   function emb(k){ const key=k+dpr+SP; if(embC[key]) return embC[key]; const c=document.createElement('canvas'); c.width=c.height=Math.ceil(SP*dpr); const x=c.getContext('2d');
     x.scale(dpr,dpr); x.translate(SP/2,SP/2); x.scale(S,S); x.translate(-MID[k][0],-MID[k][1]); const z=1/(S*SP/28);
-    x.fillStyle=PAPER; x.shadowColor='rgba(0,0,0,.1)'; x.shadowBlur=2.3*dpr; x.shadowOffsetX=x.shadowOffsetY=1.08*dpr; x.fill(PATH[k]);
-    x.shadowColor='rgba(255,255,255,.75)'; x.shadowOffsetX=x.shadowOffsetY=-.92*dpr; x.fill(PATH[k]); x.shadowColor='transparent'; x.fill(PATH[k]); return (embC[key]=c); }
+    x.fillStyle=PAPER; x.shadowColor=SHD; x.shadowBlur=2.3*dpr; x.shadowOffsetX=x.shadowOffsetY=1.08*dpr; x.fill(PATH[k]);
+    x.shadowColor=HIL; x.shadowOffsetX=x.shadowOffsetY=-.92*dpr; x.fill(PATH[k]); x.shadowColor='transparent'; x.fill(PATH[k]); return (embC[key]=c); }
   function seatB(C){ const seats=[{x:C.x,y:C.y}], gap=U;
     for(let n=1;n<60;n++){ const r=n*gap, cnt=Math.max(6,Math.round(2*Math.PI*r/gap)), a0=n*.37;
       for(let i=0;i<cnt;i++){ const a=a0+i*2*Math.PI/cnt, sx=C.x+r*Math.cos(a), sy=C.y+r*Math.sin(a); if(sx>-20&&sx<W+20&&sy>-20&&sy<H+20) seats.push({x:sx,y:sy}); }
@@ -7101,7 +7154,7 @@ const BRK=(function(){
       g.globalAlpha=1; g.drawImage(emb(q.k),gx,gy,Z,Z);
       const lit=(vis*1.1*k+ring)*(still?1:1); if(lit>.01){ g.globalAlpha=Math.min(1,lit); g.drawImage(sprite(q.k,FACE,dpr,SP,S),gx,gy,Z,Z); } }
     /* the rings sit on clear paper; under the outer ring the glyphs show through faintly */
-    if(rOp>0){ const R=ro+1.5*rgap, gr=g.createRadialGradient(C.x,C.y,0,C.x,C.y,R), st=v=>Math.min(1,v/R), rgb='250,249,245';
+    if(rOp>0){ const R=ro+1.5*rgap, gr=g.createRadialGradient(C.x,C.y,0,C.x,C.y,R), st=v=>Math.min(1,v/R), rgb=PRGB;
       gr.addColorStop(0,'rgba('+rgb+',1)'); gr.addColorStop(st(ri+.75*rgap),'rgba('+rgb+',1)'); gr.addColorStop(st(ri+1.6*rgap),'rgba('+rgb+',.6)');
       gr.addColorStop(st(ro+.25*rgap),'rgba('+rgb+',.45)'); gr.addColorStop(1,'rgba('+rgb+',0)');
       g.globalAlpha=breath.keep?1:Math.max(mo,still?rOp:0); g.fillStyle=gr; g.beginPath(); g.arc(C.x,C.y,R,0,Math.PI*2); g.fill();
@@ -7155,7 +7208,10 @@ const BRK=(function(){
       if(Math.hypot((p.u-u)*(W/H||1.78),p.v-v)<.1/Math.sqrt(k)){ blooms.push({u:(p.u+u)/2,v:(p.v+v)/2,t,a:st,b:p.st}); lastBloom=t; break; } }
     kick(); }
   function settle(on){ settled=!!on; }
-  return {mount, unmount, touch, settle, own, breathe, move, moveOff, layout, focus, splash, on:()=>!!cv};
+  function dark(on){ on=!!on; if(on===DK) return; DK=on;
+    PAPER=on?'#1B1C1E':'#FAF9F5'; BONE=on?'#40434A':'#CDC5B0'; SHD=on?'rgba(0,0,0,.5)':'rgba(0,0,0,.1)'; HIL=on?'rgba(255,255,255,.05)':'rgba(255,255,255,.75)';
+    PRGB=on?'27,28,30':'250,249,245'; INK=on?'rgba(236,234,227,':INK0; FACE=faceOf(); sprC={}; embC={}; paper=null; kick(); }
+  return {mount, unmount, touch, settle, own, breathe, move, moveOff, layout, focus, splash, dark, on:()=>!!cv};
 })();
 /* the break slide, from whatever capacity slide a practice built (every practice ends a practice the same way) */
 /* Glyph paper everywhere (Justin 2026-12-06: "go ahead"): the builder on its own now presents on the glyph paper too,
@@ -7398,6 +7454,7 @@ window.addEventListener("resize",()=>{ if(IS_STUDENT&&ROOM_SAFE){ const fr=docum
 window.addEventListener("message",e=>{
   const d=e.data||{};
   if(IS_STUDENT){
+    if(d.snbDark!==undefined && SB_MSG_DARK!==!!d.snbDark){ SB_MSG_DARK=!!d.snbDark; sbTheme(); }   /* the member's own app theme (2026-12-15) */
     if(d.snbPractice && (!ACTIVE || ACTIVE.id!==d.snbPractice)) setPractice(d.snbPractice, true);
     const glyph = d.snbSceneName==="glyph" || (d.snbSceneName===undefined && _stGlyph);
     if(d.snbSceneName!==undefined && _stGlyph !== (d.snbSceneName==="glyph")){ _stGlyph = d.snbSceneName==="glyph"; const f1=document.querySelector("#stage .frame"); if(f1&&ROOM_SAFE) applySafe(f1,ROOM_SAFE); }
