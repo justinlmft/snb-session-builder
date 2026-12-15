@@ -497,7 +497,9 @@
   html.sb-dk .snbframe .snbphone .phr::-moz-range-thumb{background:#1B1C1E}
   html.sb-dk .snbmark-h{background:#ECEAE3}
 }
-.thm{margin-left:auto;display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+header > div{flex-wrap:wrap}
+header > div > div:not(.pick):not(.thm){min-width:220px}
+.thm{flex:none;margin-left:auto;display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .thm button{white-space:nowrap;font:inherit;font-size:12px;border:0;background:none;color:var(--muted);padding:5px 11px;border-radius:999px;cursor:pointer}
 .thm button[aria-pressed="true"]{background:var(--ink);color:var(--bone)}
 @media print{.thm{display:none}}
