@@ -3786,7 +3786,7 @@ function coregBeat(){
   if(PLANS_LIVE) return {style:"coreg", h:"Let’s keep this going.", body:PLANS_BODY, note:"", url:COREG_URL, label:COREG_LABEL, img:null,
     lead:"see the plans", eyebrow:"THE UNSTUCKING ACADEMY", flow:"", logo:true, fixed:true, plans:true};
   return {style:"coreg", h:"Want to go further?",
-    body:"Mindful Moments are where you practice connecting to the present. Capacity Builders are where you self-regulate.<br><br>- weekly<br>- small groups with no pressure<br>- practice self-regulation skills within your capacity<br>- grow your capacity over time = more presence, more safety, less defense<br><br><b>Join the Unstucking Academy as a Co-Regulator →</b>",
+    body:"Mindful Moments are where you practice connecting to the present. Skills Practice is where you self-regulate.<br><br>- weekly<br>- small groups with no pressure<br>- practice self-regulation skills within your capacity<br>- grow your capacity over time = more presence, more safety, less defense<br><br><b>Join the Unstucking Academy as a Co-Regulator →</b>",
     note:"",
     url:COREG_URL, label:COREG_LABEL, img:COREG_IMG, eyebrow:"THE UNSTUCKING ACADEMY", flow:"", logo:true, fixed:true};
 }
@@ -3796,11 +3796,11 @@ function coregBeat(){
    live from site-data.json at present-time; the baked text is the fallback. */
 function eventsBeat(){
   return {style:"events",h:"Join us live",note:
-    "If this gave you a little of what you needed, there’s more. We practice live every week or two inside the Unstucking Academy — Capacity Builders, more Mindful Moments, and monthly Q&As. — Here’s what’s coming up next. Come join us — I’d love to keep practicing with you. — (Check the Academy calendar for everything, plus the cohorts.)",
+    "If this gave you a little of what you needed, there’s more. We practice live every week or two inside the Unstucking Academy — Skills Practice, more Mindful Moments, and monthly Q&As. — Here’s what’s coming up next. Come join us — I’d love to keep practicing with you. — (Check the Academy calendar for everything, plus the cohorts.)",
     eyebrow:"",flow:"",logo:true,fixed:true};
 }
 const EVENTS_ROWS=[
-  {name:"Capacity Builder", snb:"events.capacity_builder.next_display", fb:"Fri, June 26 at 2:30 PM & Mon, June 29 at 9:00 AM PT", academy:true},
+  {name:"Skills Practice",  snb:"events.capacity_builder.next_display", fb:"Fri, June 26 at 2:30 PM & Mon, June 29 at 9:00 AM PT", academy:true},
   {name:"Mindful Moment",   snb:"events.mindful_moment.next_display",   fb:"Wednesday, July 1 at 9:00 AM PT",    academy:false},
   {name:"Q&A",              snb:"events.qa.next_display",               fb:"Monday, July 13 at 10:30 AM PT",     academy:true}
 ];
@@ -4781,7 +4781,7 @@ PRACTICES.cb = (function(){
     }
 
     function sessionName() {
-      return "Capacity Builder — " + SENSES[st.sense].label + " · " + skillName(st.p2) + " → " + skillName(st.p3);
+      return "Skills Practice — " + SENSES[st.sense].label + " · " + skillName(st.p2) + " → " + skillName(st.p3);
     }
 
     /* the obstacles + depth, named on the "what to expect" slide too (Justin, 2026-10-19) */
@@ -4826,7 +4826,7 @@ PRACTICES.cb = (function(){
       B.push({
         style: "title",
         kind: "",
-        h: "Nervous System<br>Capacity Builder",
+        h: "Nervous System<br>Skills Practice",
         body: "",
         tagline: '<div class="sflow">' + steps + '</div>',
         note: "Session: " + sessionName(),
@@ -4834,7 +4834,7 @@ PRACTICES.cb = (function(){
         fixed: true
       });
       B.push(info("disclaimer",
-        "Capacity Builder is not:<br>– individual or group therapy<br>– individual or group coaching<br>– personal life advice<br>– a replacement for appropriate professional services"));
+        "Skills Practice is not:<br>– individual or group therapy<br>– individual or group coaching<br>– personal life advice<br>– a replacement for appropriate professional services"));
       B.push(info("participation",
         "No pressure to participate<br>Use the chat if you’d like to share a reflection<br>– focus on the present moment"));
       B.push(info("what to expect",
@@ -4846,7 +4846,7 @@ PRACTICES.cb = (function(){
       B.push(info("touch the edge of Capacity",
         "To grow Capacity, you will need to anchor into safety, then gently touch the “edge” of what your system can tolerate<br>– mild to moderate activation of defense<br>– still anchored in safety"));
       B.push(info("touch the edge of Capacity",
-        "Think of Capacity Builder as nervous system reps in the Emotional Gym<br>– a workout can be a good experience, can build strength, but it can also go too far…"));
+        "Think of Skills Practice as nervous system reps in the Emotional Gym<br>– a workout can be a good experience, can build strength, but it can also go too far…"));
       B.push(info("4 signs of losing capacity",
         "1. Intolerable distress<br>2. Curiosity turns into evaluation<br>3. Losing connection with your breath<br>4. Intrusive cognitions"));
       B.push(info("If you have lost Capacity:",
@@ -4874,7 +4874,7 @@ PRACTICES.cb = (function(){
       B.push(info("take care of yourself",
         "Your system just did some work. Give it what it needs:<br>– move your body<br>– drink some water<br>– rest<br>– get outside, get air"));
       B.push(info("Upcoming Events:",
-        "Check the Unstucking Academy Calendar:<br>– Capacity Builders<br>– Mindful Moments<br>– Q&amp;As<br>– Cohort announcements"));
+        "Check the Unstucking Academy Calendar:<br>– Skills Practice<br>– Mindful Moments<br>– Q&amp;As<br>– Cohort announcements"));
       sec("closing", m);
       return B;
     }
@@ -5016,7 +5016,7 @@ PRACTICES.cb = (function(){
   const DIALS = '      <div class="dial"><label class="h">Anchor entry</label>\n        <div class="opts" id="senseOpts"></div>\n      </div>\n\n      <div class="dial sep"><label class="h">Practice 1</label>\n        <div class="vars" style="margin-top:0;border-top:none;padding-top:0" id="p1vars"></div>\n      </div>\n\n      <div class="dial sep"><label class="h">Practice 2</label>\n        <div class="opts" id="p2opts"></div>\n        <div class="vars" id="p2vars"></div>\n      </div>\n\n      <div class="dial sep"><label class="h">Practice 3</label>\n        <div class="opts" id="p3opts"></div>\n        <div class="vars" id="p3vars"></div>\n      </div>\n\n      ';
 
   return {
-    id:"cb", label:"Capacity Builder", blurb:"member-only live practice, a unique session every time",
+    id:"cb", label:"Skills Practice", blurb:"member-only live practice, a unique session every time",
     st:st, TABS:TABS, buildBeats:buildBeats, sessionName:sessionName, dialsHTML:DIALS,
     map:function(b){
       if(b.style==="q")      return {kind:"prompt", h:b.h};
@@ -5047,7 +5047,7 @@ PRACTICES.cb = (function(){
     seam:function(b){ return (b&&b.ci)?b.ci:null; },
     recipe:function(){ return {sense:st.sense, p2:st.p2.skill, p3:st.p3.skill,
       scene:(SHELL.scene||"(surprise me)")}; },
-    live:{ type:"capacity-builder", ref:"cb", minutes:90,
+    live:{ type:"capacity-builder", ref:"cb", minutes:60,   // Skills Practice runs 60 min (Justin 2026-12-16)
            seams:["cb1:before","cb1:after","cb2:after","cb3:after"],
            invite:"we're building capacity together right now.",
            /* a function so the app's trail names the skills actually dialled in */
