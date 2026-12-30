@@ -357,7 +357,7 @@
   background:#FAF9F5 linear-gradient(180deg,#FBFAF7 0%,#FBFAF7 44%,#FAF9F5 68%,#F6F4ED 100%) no-repeat}
 .snbframe .safe{--top:var(--mx);--footl:calc(100cqh - var(--mx));
   --colw:calc((100cqw - 2 * var(--mx) - 11 * var(--colgap)) / 12);
-  --rowh:calc((var(--footl) - var(--top) - 11 * var(--colgap)) / 12);
+  --rowh:var(--roomrow,calc((var(--footl) - var(--top) - 11 * var(--colgap)) / 12));
   --ebh:var(--rowh);--gut:var(--colgap);
   --bodyl:calc(var(--top) + 3 * (var(--rowh) + var(--colgap)));
   --artl:calc(var(--mx) + 8 * (var(--colw) + var(--colgap)))}
@@ -668,7 +668,7 @@ header > div > div:not(.pick):not(.thm){min-width:220px}
 html.pl-hide .snbframe .plans{visibility:hidden}
 /* the two plans (2026-11-25): side by side across the frame, 1-6 and 7-12; no QR (members tap Join now in the app) */
 .snbframe .s.plans-on .body{color:var(--sbody);max-width:none;align-self:stretch}
-.snbframe .s.plans-on .pl-lede{margin:0 0 var(--gut);font-size:max(13px,2.8cqh);line-height:1.4;color:var(--smuted)}
+.snbframe .s.plans-on .pl-lede{margin:0;padding:0 0 calc(var(--gut) / 2);font-size:max(13px,2.8cqh);line-height:1.4;color:var(--smuted)}
 .snbframe .plans{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--colgap)}
 .snbframe .plan{border-top:2px solid var(--sink);padding-top:1.6cqh}
 .snbframe .plan:not(.co){border-top-color:var(--shair)}
@@ -725,7 +725,7 @@ html.pl-hide .snbframe .plans{visibility:hidden}
      box's children because a container query cannot style the container itself */
   .snbframe .safe > *{--colgap:20px;
     --colw:calc((100cqw - 2 * var(--mx) - 3 * var(--colgap)) / 4);
-    --rowh:calc((var(--footl) - var(--top) - 11 * var(--colgap)) / 12);
+    --rowh:var(--roomrow,calc((var(--footl) - var(--top) - 11 * var(--colgap)) / 12));
     --ebh:var(--rowh);--gut:var(--colgap);
     --bodyl:calc(var(--top) + 3 * (var(--rowh) + var(--colgap)))}
   .snbframe .s,.snbframe .s.prompt{padding:var(--top) var(--mx) calc(100cqh - var(--footl))}
@@ -7396,9 +7396,18 @@ function applySafe(fr, s){
   /* ...and its gutter (v1.6 §6.7, audit S6): the room sends g, so the slide's column lines and its right edge (r, a
      room column line) sit on the room's grid; no g, the slide keeps its own 2cqw */
   /* a phone held upright: the slide's words start a step below the room's top line, not hard under it (Justin 2026-11-21) */
-  const tt=((NEW_BREAK||(IS_STUDENT&&_stGlyph))&&W<700&&H>W*1.2) ? t+Math.round(Math.min(72,H*.09)) : t;
-  sf.style.cssText="right:"+(W-Wp)+"px;bottom:"+(H-Hp)+"px;--mx:"+l+"px;--railr:"+l+"px;--top:"+tt+"px;--footl:"+Math.min(Hp,s.b)+"px"+
-    (typeof s.g==="number"&&isFinite(s.g)&&s.g>0 ? ";--colgap:"+s.g+"px" : "");
+  const low=(NEW_BREAK||(IS_STUDENT&&_stGlyph))&&W<700&&H>W*1.2;
+  const lines=(tt,row)=>"right:"+(W-Wp)+"px;bottom:"+(H-Hp)+"px;--mx:"+l+"px;--railr:"+l+"px;--top:"+tt+"px;--footl:"+Math.min(Hp,s.b)+"px"+
+    (typeof s.g==="number"&&isFinite(s.g)&&s.g>0 ? ";--colgap:"+s.g+"px" : "")+(row ? ";--roomrow:"+row+"px" : "");
+  sf.style.cssText=lines(t);
+  /* ...by whole rows of the room (audit S8): at least one, and as many as fit in 72px (lower than that, the "Break."
+     heading runs into the app's Capacity Check button). The slide keeps the room's row height, so its lines are still the
+     room's lines, only fewer of them */
+  const pr=low&&sf.querySelector(":scope > .gprobe");
+  if(pr){
+    const q=pr.getBoundingClientRect(), pitch=q.height+q.width;
+    if(q.height>0) sf.style.cssText=lines(t+Math.max(1,Math.floor(Math.min(72,H*.09)/pitch))*pitch, q.height);
+  }
   AMB.area({x:0,y:0,w:Wp/W,h:(bres?s.b:Hp)/H});
   roomFit(fr,s);
 }
@@ -7432,7 +7441,9 @@ function gridSnap(fr){
   const B=sf.getBoundingClientRect(), P=pr.getBoundingClientRect();
   const top=P.top-B.top, rowh=P.height, gap=P.width, pitch=rowh+gap;
   if(rowh>0&&pitch>0){
-    const lines=[]; for(let k=0;k<12;k++) lines.push(top+k*pitch);
+    /* the rows that fit above the foot line: 12, or fewer where the slide starts lower (applySafe, audit S8) */
+    const lines=[], foot=B.height-(parseFloat(getComputedStyle(s0).paddingBottom)||0);
+    for(let k=0;k<12;k++) if(k===0||top+(k+1)*pitch-gap<=foot+1) lines.push(top+k*pitch);
     /* a cover title with a session map after it fits its band (rows 2-3) */
     const h1=s0.querySelector(":scope > h1"), band=h1?parseFloat(getComputedStyle(h1).minHeight)||0:0;
     if(h1&&band>0&&s0.classList.contains("cover")&&h1.nextElementSibling){
@@ -7440,7 +7451,8 @@ function gridSnap(fr){
       const fs0=parseFloat(getComputedStyle(h1).fontSize);
       for(let i=1;i<=6&&rg.getBoundingClientRect().height>band+.5;i++){ h1.style.fontSize=(fs0*Math.pow(.92,i))+"px"; h1.setAttribute("data-snap",""); }
     }
-    for(const el of s0.children){
+    /* the two plans follow a line inside the body, so they snap too (audit S9) */
+    for(const el of [...s0.children,...s0.querySelectorAll(":scope > .body > .plans")]){
       const cs=getComputedStyle(el);
       if(cs.display==="none"||el.classList.contains("foot")) continue;
       const q=el.getBoundingClientRect(); if(!q.height&&!q.width) continue;
@@ -7455,7 +7467,7 @@ function gridSnap(fr){
       }
       const L=lines.find(x=>x>=t-.5);
       /* a zoomed block (roomFit) renders its own margin zoomed too */
-      if(L!==undefined&&L-t>.25){ el.style.marginTop=(parseFloat(cs.marginTop)+(L-t)/(parseFloat(cs.zoom)||1))+"px"; el.setAttribute("data-snap",""); }
+      if(L!==undefined&&L-t>.25){ el.style.marginTop=(parseFloat(cs.marginTop)+(L-t)/((parseFloat(cs.zoom)||1)*(el.parentElement!==s0&&parseFloat(getComputedStyle(el.parentElement).zoom)||1)))+"px"; el.setAttribute("data-snap",""); }
       /* a stacked picture fills whole rows to the foot line; left less than one row, it steps aside */
       if(el.classList.contains("well")&&!el.classList.contains("ctawell")&&el.getBoundingClientRect().height<rowh-.5){
         el.style.display="none"; el.setAttribute("data-snap",""); }
