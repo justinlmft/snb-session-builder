@@ -3793,16 +3793,20 @@ function coregBeat(){
 
 /* Upcoming Events — the closing invitation to the Academy.
    Uses the site-wide [data-snb] system (same as the website): values are pulled
-   live from site-data.json at present-time; the baked text is the fallback. */
+   live from site-data.json at present-time. The presenter fills the dates in before a slide is sent, so every member
+   sees the same ones. */
 function eventsBeat(){
   return {style:"events",h:"Join us live",note:
     "If this gave you a little of what you needed, there’s more. We practice live every week or two inside the Unstucking Academy — Skills Practice, more Mindful Moments, and monthly Q&As. — Here’s what’s coming up next. Come join us — I’d love to keep practicing with you. — (Check the Academy calendar for everything, plus the cohorts.)",
     eyebrow:"",flow:"",logo:true,fixed:true};
 }
+/* never a date here: a baked date goes stale and members see it when their device can't fetch the live one
+   (Mindful Moment 2026-12-30: two members saw "June 26") */
+const EVENTS_FB="See the Calendar";
 const EVENTS_ROWS=[
-  {name:"Skills Practice",  snb:"events.capacity_builder.next_display", fb:"Fri, June 26 at 2:30 PM & Mon, June 29 at 9:00 AM PT", academy:true},
-  {name:"Mindful Moment",   snb:"events.mindful_moment.next_display",   fb:"Wednesday, July 1 at 9:00 AM PT",    academy:false},
-  {name:"Q&A",              snb:"events.qa.next_display",               fb:"Monday, July 13 at 10:30 AM PT",     academy:true}
+  {name:"Skills Practice",  snb:"events.capacity_builder.next_display", fb:EVENTS_FB, academy:true},
+  {name:"Mindful Moment",   snb:"events.mindful_moment.next_display",   fb:EVENTS_FB,    academy:false},
+  {name:"Q&A",              snb:"events.qa.next_display",               fb:EVENTS_FB,     academy:true}
 ];
 
 /* sense sequence as chips — shown on the welcome slide so students know what to expect */
@@ -6816,15 +6820,24 @@ function applySNB(root){
     }
   });
 }
-function fetchSNB(){
+/* the same fill on a slide's HTML before it is sent: members get the presenter's dates, not their own fetch */
+function fillSNB(html){
+  if(!SNB_DATA||html.indexOf('data-snb')<0) return html;
+  const t=document.createElement('template'); t.innerHTML=html; applySNB(t.content); return t.innerHTML;
+}
+function fetchSNB(tries){
+  const left=tries===undefined?4:tries;
+  const again=()=>{ if(left>0) setTimeout(()=>fetchSNB(left-1),(5-left)*3000); };   /* 3, 6, 9, 12 s apart, then leave it */
   try{
     const c=('AbortController' in window)?new AbortController():null;
     const t=c?setTimeout(()=>c.abort(),6000):null;
     fetch(SNB_SRC,c?{signal:c.signal,cache:'no-store'}:{cache:'no-store'})
       .then(r=>r.ok?r.json():Promise.reject(r.status))
-      .then(d=>{ if(t)clearTimeout(t); SNB_DATA=d; applySNB(document); })
-      .catch(()=>{ /* keep baked fallbacks */ });
-  }catch(e){ /* keep baked fallbacks */ }
+      .then(d=>{ if(t)clearTimeout(t); SNB_DATA=d; applySNB(document);
+        /* the events slide is already up: send it again with the dates in */
+        if(!IS_STUDENT && typeof sw!=="undefined" && sw && !sw.closed && document.querySelector('#pvBox [data-snb]')) pRender(); })
+      .catch(()=>{ if(t)clearTimeout(t); again(); });
+  }catch(e){ again(); }
 }
 
 
@@ -7610,6 +7623,7 @@ function pRender(){
     _lastEb=(c&&c.eyebrow)||null; _lastH=hh||null; _lastBody=(c&&c.body)||null;
   }
   _lastImg=(c&&c.img)||null;
+  slideHTML=fillSNB(slideHTML);
   if(sw && !sw.closed) sw.postMessage({snbPractice:ACTIVE.id, snbSlide:ROOM_MODE ? roomWords(slideHTML) : slideHTML,
     snbScene:sceneOn, snbSceneName:sceneNm, snbJoin:join, snbIdx:pIdx, snbBuild:pBuild, snbBeat:beatInfo(b,c)},"*");
   const pv=document.getElementById("pvBox");
