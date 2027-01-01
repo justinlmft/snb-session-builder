@@ -6626,8 +6626,7 @@ function updateConsoleJoin(){
    stays pristine, so the parity suite (MM byte-identity) is untouched by
    construction, and editing a slide's source later detaches its override
    (new hash) instead of silently shadowing the new copy. Writes are gated
-   server-side by the copy_edit_key vault secret; the key is asked for once
-   and lives only in the presenter's browser. Load failure is graceful ---
+   server-side by an edit key tied to Justin's app sign-in (see write()). Load failure is graceful ---
    the builder runs on its built-in copy. */
 const OV=(function(){
   let map={};
@@ -6663,21 +6662,41 @@ const OV=(function(){
      (e.g. the repeated reflection prompt) hide together. */
   function hidden(b){ const ov=get(b); return !!(ov&&ov.hide); }
   function filterBeats(list){ return list.filter(b=>!hidden(b)); }
-  /* NO EDIT KEY (Justin, 2026-09-09: "i don't even want this here. i want to just
-     edit when i want to"). The builder used to prompt once per browser for a secret
-     held in Vault, which nobody remembered. Editing is now open to anyone who opens
-     the builder. Nothing is destroyed by an edit: every override row keeps `orig`,
-     hidden slides are dropped from the deck rather than deleted, and both restore in
-     one click from edit mode — so the worst case is a visible mess, not lost copy. */
+  /* ONLY JUSTIN EDITS, NO PASSWORD (Justin, 2027-01-01: "Use my app sign-in"). The first save in a browser opens a
+     small window of the app, which checks he is signed in there as the host, hands this page an edit key and closes.
+     The browser keeps the key, so it happens once. Before this (2026-09-09) anyone with the address could edit. */
+  const KEY="snb_edit_key"; let mem="";
+  const getKey=()=>{ try{ return localStorage.getItem(KEY)||mem; }catch(e){ return mem; } };
+  const setKey=v=>{ mem=v; try{ v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY); }catch(e){} };
+  function askKey(){
+    return new Promise((res,rej)=>{
+      const w=window.open(SNB_LIVE.appBase+"/builder-key.html","snb_builder_key","width=420,height=320");
+      if(!w){ rej(new Error("allow pop-ups for this page, then press the button again.")); return; }
+      const end=f=>{ window.removeEventListener("message",on); clearInterval(t); f(); };
+      const on=e=>{ if(e.origin!==SNB_LIVE.appBase||e.source!==w||!e.data||typeof e.data.snbEditKey!=="string") return;
+        end(()=>{ setKey(e.data.snbEditKey); try{ w.close(); }catch(x){} res(); }); };
+      window.addEventListener("message",on);
+      const t=setInterval(()=>{ if(w.closed) end(()=>rej(new Error("sign in to the app in this browser, then press the button again."))); },400);
+    });
+  }
+  async function write(body){
+    if(!getKey()) await askKey();
+    try{ return await sbFn("copy-overrides",Object.assign({key:getKey()},body)); }
+    catch(e){
+      if(!/edit key/.test(e.message)) throw e;
+      setKey(""); await askKey();
+      return sbFn("copy-overrides",Object.assign({key:getKey()},body));
+    }
+  }
   async function save(b,fields){
     const k=keyFor(ACTIVE.id,b);
-    await sbFn("copy-overrides",Object.assign({action:"save",k:k,practice:ACTIVE.id,
+    await write(Object.assign({action:"save",k:k,practice:ACTIVE.id,
       orig:{h:b.h||"",body:b.body||"",note:b.note||"",ask:b.ask||""}},fields));
     map[k]=Object.assign({k:k},fields);
   }
   async function revert(b){
     const k=keyFor(ACTIVE.id,b);
-    await sbFn("copy-overrides",{action:"delete",k:k});
+    await write({action:"delete",k:k});
     delete map[k];
   }
   return {load:load, apply:apply, edited:edited, hidden:hidden, filterBeats:filterBeats,
